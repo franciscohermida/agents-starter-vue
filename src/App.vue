@@ -98,7 +98,9 @@ const { agent, connected } = useAgent({
       const data = JSON.parse(String(message.data));
       if (data.type === "scheduled-task") {
         toast("Scheduled task completed", {
-          description: data.description
+          description: data.description,
+          duration: Infinity,
+          closeButton: true
         });
       }
     } catch {
