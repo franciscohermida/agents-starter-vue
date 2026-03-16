@@ -11,13 +11,14 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "start": "vite dev",
-    "deploy": "vite build && wrangler deploy",
+    "dev": "vp dev",
+    "start": "vp dev",
+    "deploy": "vp build && wrangler deploy",
     "types": "wrangler types env.d.ts --include-runtime false",
-    "format": "oxfmt --write .",
-    "lint": "oxlint src/",
-    "check": "oxfmt --check . && oxlint src/ && tsc"
+    "format": "vp fmt --write .",
+    "lint": "vp lint src/",
+    "check": "vp fmt --check . && vp lint src/ && tsc",
+    "prepare": "vp config"
   },
   "dependencies": {
     "@cloudflare/ai-chat": "^0.1.7",
@@ -39,11 +40,17 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.4",
-    "oxfmt": "^0.36.0",
-    "oxlint": "^1.51.0",
     "tailwindcss": "^4.2.1",
     "typescript": "^5.9.3",
-    "vite": "^7.3.1",
+    "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+    "vite-plus": "latest",
     "wrangler": "4.73.0"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "pnpm": {
+    "overrides": {
+      "vite": "npm:@voidzero-dev/vite-plus-core@latest",
+      "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+    }
   }
 }
