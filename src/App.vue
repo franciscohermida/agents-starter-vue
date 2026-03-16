@@ -66,14 +66,12 @@ import { useAgentChat } from "@/composables/useAgentChat";
 
 // ── Theme toggle ──────────────────────────────────────────────────────
 
-const dark = ref(
-  document.documentElement.getAttribute("data-mode") === "dark"
-);
+const dark = ref(document.documentElement.classList.contains("dark"));
 
 function toggleTheme() {
   dark.value = !dark.value;
   const mode = dark.value ? "dark" : "light";
-  document.documentElement.setAttribute("data-mode", mode);
+  document.documentElement.classList.toggle("dark", dark.value);
   document.documentElement.style.colorScheme = mode;
   localStorage.setItem("theme", mode);
 }
