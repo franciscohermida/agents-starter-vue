@@ -238,7 +238,7 @@ function openOAuthWindow(url: string) {
             <Bug class="size-3.5 text-muted-foreground" />
             <Switch
               :checked="showDebug"
-              @update:checked="showDebug = $event"
+              @update:model-value="showDebug = $event"
               aria-label="Toggle debug mode"
             />
           </div>
