@@ -51,6 +51,11 @@ export default defineConfig({
     tailwindcss(),
   ],
 
+  optimizeDeps: {
+    exclude: ["opensrc"],
+    entries: ["src/client.ts", "src/server.ts"],
+  },
+
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
